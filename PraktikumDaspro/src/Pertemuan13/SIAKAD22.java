@@ -5,7 +5,11 @@ public class SIAKAD22 {
     public static void main(String[] args) {
         Scanner ozo = new Scanner(System.in);
 
-        int[][] nilai = new int[4][2];
+        System.out.print("Masukkan jumlah mahasiswa: ");
+        int jumlahMhs = ozo.nextInt();
+        System.out.print("Masukkan jumlah mata kuliah: ");
+        int jumlahMatkul = ozo.nextInt();
+        int[][] nilai = new int[jumlahMhs][jumlahMhs];
         
         for (int i = 0; i < nilai.length; i++) {
             System.out.println("Input nilai mahasiswa ke-" + (i+1));
