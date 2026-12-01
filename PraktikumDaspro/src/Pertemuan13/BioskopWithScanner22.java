@@ -3,31 +3,60 @@ import java.util.Scanner;
 
 public class BioskopWithScanner22 {
     public static void main(String[] args) {
-    Scanner ozo = new Scanner(System.in);
+        Scanner ozo = new Scanner(System.in);
 
-    int baris, kolom;
-    String nama, pilihan;
+        int baris, kolom, menu;
+        String nama, pilihan;
+        String[][] penonton = new String[4][2];
+        boolean kondisi = false;
 
-    String[][] penonton = new String[4][2];
+        while (!kondisi) {
+            System.out.println("==================== MENU ====================");
+            System.out.println("1. Menginput data penonton");
+            System.out.println("2. Tampilkan data penonton");
+            System.out.println("3. Keluar dari program");
+            System.out.print("Masukkan menu yang ingin dipilih (1,2,3): ");
+            menu = ozo.nextInt();
+            ozo.nextLine();
+            System.out.println("==============================================");
+            switch (menu) {
+                case 1:
+                    while (true) {
+                        System.out.print("Masukkan nama: ");
+                        nama = ozo.nextLine();
+                        System.out.print("Masukkan baris: ");
+                        baris = ozo.nextInt();
+                        System.out.print("Masukkan kolom: ");
+                        kolom = ozo.nextInt();
+                        ozo.nextLine();
 
-    while (true) {
-        System.out.print("Masukkan nama: ");
-        nama = ozo.nextLine();
-        System.out.print("Masukkan baris: ");
-        baris = ozo.nextInt();
-        System.out.print("Masukkan kolom: ");
-        kolom = ozo.nextInt();
-        ozo.nextLine();
+                        penonton[baris - 1][kolom - 1] = nama;
 
-        penonton[baris-1][kolom-1] = nama;
+                        System.out.print("Input penonton lainnya? (y/n): ");
+                        pilihan = ozo.nextLine();
 
-        System.out.print("Input penonton lainnya? (y/n): ");
-        pilihan = ozo.nextLine();
-
-        if (pilihan.equalsIgnoreCase("n")) {
-            break;
+                        if (pilihan.equalsIgnoreCase("n")) {
+                            break;
+                        }
+                    }
+                    break;
+                case 2:
+                    System.out.println();
+                    System.out.println("==================== DATA PENONTON ====================");
+                    for (int i = 0; i < penonton.length; i++) {
+                        System.out.println("Panjang baris ke-" + (i + 1) + ": " + String.join(", ",penonton[i]));
+                    }
+                    System.out.println("=======================================================");
+                    break;
+                case 3:
+                    System.out.println("PROGRAM BERAKHIR");
+                    kondisi = true;
+                    break;
+                default:
+                    System.out.println("Menu yang dimasukkan salah! Lakukan input ulang!");
+                    break;
+            }
         }
-    }
-    ozo.close();
+        ozo.close();
     }
 }
