@@ -30,7 +30,13 @@ public class BioskopWithScanner22 {
                         kolom = ozo.nextInt();
                         ozo.nextLine();
 
-                        penonton[baris - 1][kolom - 1] = nama;
+                        if (baris > 0 && baris < penonton.length && kolom > 0 && kolom < penonton[0].length) {
+                            penonton[baris-1][kolom-1] = nama;
+                            System.out.println("Data penonton berhasil disimpan!");
+                            
+                        } else {
+                            System.out.println("Nomor baris atau kolom tidak tersdia. Silahkan input ulang!");
+                        }
 
                         System.out.print("Input penonton lainnya? (y/n): ");
                         pilihan = ozo.nextLine();
