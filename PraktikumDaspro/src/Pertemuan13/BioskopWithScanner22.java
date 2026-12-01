@@ -24,18 +24,25 @@ public class BioskopWithScanner22 {
                     while (true) {
                         System.out.print("Masukkan nama: ");
                         nama = ozo.nextLine();
-                        System.out.print("Masukkan baris: ");
-                        baris = ozo.nextInt();
-                        System.out.print("Masukkan kolom: ");
-                        kolom = ozo.nextInt();
-                        ozo.nextLine();
+                        
+                        while (true){
+                            System.out.print("Masukkan baris: ");
+                            baris = ozo.nextInt();
+                            System.out.print("Masukkan kolom: ");
+                            kolom = ozo.nextInt();
+                            ozo.nextLine();
 
-                        if (baris > 0 && baris < penonton.length && kolom > 0 && kolom < penonton[0].length) {
-                            penonton[baris-1][kolom-1] = nama;
-                            System.out.println("Data penonton berhasil disimpan!");
-                            
-                        } else {
-                            System.out.println("Nomor baris atau kolom tidak tersdia. Silahkan input ulang!");
+                            if (baris > 0 && baris <= penonton.length && kolom > 0 && kolom <= penonton[0].length) {        
+                                if (penonton[baris-1][kolom-1] == null) {
+                                    penonton[baris-1][kolom-1] = nama;
+                                    System.out.println("Data penonton berhasil disimpan!");
+                                    break;
+                                } else {
+                                    System.out.println("Kursi sudah terisi. Silahkan input lagi!");   
+                                }
+                            } else {
+                                System.out.println("Nomor baris atau kolom tidak tersdia. Silahkan input ulang!");
+                            }
                         }
 
                         System.out.print("Input penonton lainnya? (y/n): ");
