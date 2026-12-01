@@ -9,7 +9,7 @@ public class SIAKAD22 {
         int jumlahMhs = ozo.nextInt();
         System.out.print("Masukkan jumlah mata kuliah: ");
         int jumlahMatkul = ozo.nextInt();
-        int[][] nilai = new int[jumlahMhs][jumlahMhs];
+        int[][] nilai = new int[jumlahMhs][jumlahMatkul];
         
         for (int i = 0; i < nilai.length; i++) {
             System.out.println("Input nilai mahasiswa ke-" + (i+1));
