@@ -56,8 +56,12 @@ public class BioskopWithScanner22 {
                 case 2:
                     System.out.println();
                     System.out.println("==================== DATA PENONTON ====================");
-                    for (int i = 0; i < penonton.length; i++) {
-                        System.out.println("Panjang baris ke-" + (i + 1) + ": " + String.join(", ",penonton[i]));
+                   for (int i = 0; i < penonton.length; i++) {
+                        String[] banyakPenonton = new String[penonton[i].length];
+                        for (int j = 0; j < penonton[i].length; j++) {
+                            banyakPenonton[j] = (penonton[i][j] == null) ? "***" : penonton[i][j];
+                        }
+                        System.out.println("Panjang baris ke-" + (i + 1) + ": " + String.join(", ", banyakPenonton));
                     }
                     System.out.println("=======================================================");
                     break;
