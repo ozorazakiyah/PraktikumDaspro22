@@ -1,7 +1,7 @@
 package Pertemuan14;
 
 public class Kafe22 {
-    public static void Menu() {
+    public static int Menu() {
         System.out.println("===== MENU RESTO KAFE =====");
         System.out.println("1. Kopi Hitam - Rp 15,000");
         System.out.println("2. Cappucino - Rp 20,000");
@@ -11,9 +11,13 @@ public class Kafe22 {
         System.out.println("6. Mie Goreng - Rp 18,000");
         System.out.println("==============================");
         System.out.println("Silahkan pilih menu yang Anda pilih.");
+
+        int jumlahMenu = 6;
+        return jumlahMenu;
     }
 
     public static void main(String[] args) {
-        Menu();
+        int jumlah = Menu();
+        System.out.println("Jumlah menu: " + jumlah);
     }
 }
