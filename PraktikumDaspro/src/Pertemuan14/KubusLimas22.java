@@ -2,7 +2,6 @@ package Pertemuan14;
 import java.util.Scanner;
 
 public class KubusLimas22 {
-
     public static int LuasPersegi(int sisi){
         int luasPersegi = sisi * sisi;
 
@@ -33,14 +32,15 @@ public class KubusLimas22 {
         Scanner ozo = new Scanner(System.in);
         int pilihan, sisi, tinggi;
 
-        System.out.println("===== MENU PILIHAN  =====");
-        System.out.println("1. Program Luas Persegi");
-        System.out.println("2. Program Volume Kubus");
-        System.out.println("3. Program Luas Permukaan Kubus");
-        System.out.println("4. Program Volume Limas Persegi");
-        System.out.println("=========================");
-
         do {
+            System.out.println("===== MENU PILIHAN  =====");
+            System.out.println("0. Program berhenti");
+            System.out.println("1. Program Luas Persegi");
+            System.out.println("2. Program Volume Kubus");
+            System.out.println("3. Program Luas Permukaan Kubus");
+            System.out.println("4. Program Volume Limas Persegi");
+            System.out.println("=========================");
+
             System.out.print("Masukkan pilihan anda: ");
             pilihan = ozo.nextInt();
             ozo.nextLine();
@@ -65,8 +65,6 @@ public class KubusLimas22 {
                 case 3:
                     System.out.print("Masukkan nilai sisi: ");
                     sisi = ozo.nextInt();
-                    System.out.print("Masukkan nilai tinggi: ");
-                    tinggi = ozo.nextInt();
                     int luasPermukaanKubus = LuasPermukaanKubus(sisi);
                     System.out.println("Luas permukaan kubus: " + luasPermukaanKubus);
 
@@ -90,7 +88,6 @@ public class KubusLimas22 {
                     System.out.println("Pilihan anda tidak valid, ulangi!");
                     break;
             }
-        
             System.out.println();
 
         } while (pilihan != 0);
