@@ -44,14 +44,28 @@ public class Kafe22 {
         Menu(namaPelanggan, isMember, jamKunjung);
 
         System.out.println();
-        System.out.print("Masukkan nomor menu yang ingin dipesan: ");
-        int pilihanMenu = ozo.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = ozo.nextInt();
+        
+        System.out.print("Berapa jenis menu yang ingin dipesan: ");
+        int jumlahPesanan = ozo.nextInt();
 
-        int totalBayar = hitungTotalHarga22(pilihanMenu, banyakItem);
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+        int totalBayar = 0;
 
+        for (int i = 0; i < jumlahPesanan; i++) {
+            System.out.print("Masukkan nomor menu ke-" + (i+1) + ": ");
+            int pilihanMenu = ozo.nextInt();
+
+            if (pilihanMenu >= 1 && pilihanMenu <= 6) {
+                System.out.print("Masukkan jumlah item pesanan: ");
+                int banyakItem = ozo.nextInt();
+
+                totalBayar += hitungTotalHarga22(pilihanMenu, banyakItem);    
+            } else {
+                System.out.println("Menu tidak tersedia!");
+            }
+        }
+
+        System.out.println("Total seluruh pesanan anda: Rp." + totalBayar);
+        
         ozo.close();
     }
 }
