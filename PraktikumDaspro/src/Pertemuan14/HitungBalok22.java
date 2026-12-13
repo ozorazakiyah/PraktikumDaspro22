@@ -12,24 +12,26 @@ public class HitungBalok22 {
         int volume = hitungLuas(a, b) * tinggi;
         return volume;
     }
-    
+
+    static int hitungLuasPermukaanBalok(int p, int l, int t){
+        int luasPermukaan = 2 * (hitungLuas(p, l) + hitungLuas(p, t) + hitungLuas(l, t));
+        return luasPermukaan;
+    }
+
     public static void main(String[] args) {
         Scanner ozo = new Scanner(System.in);
 
-        int p, l, t, L, vol;
+        int[][] balok = {{2,3,4}, {5,6,7}, {8,9,10}};
 
-        System.out.print("Masukkan panjang: ");
-        p = ozo.nextInt();
-        System.out.print("Masukkan lebar: ");
-        l = ozo.nextInt();
-        System.out.print("Masukkan tinggi: ");
-        t = ozo.nextInt();
+        for (int i = 0; i < balok.length; i++) {
+            int p = balok[i][0];
+            int l = balok[i][1];
+            int t = balok[i][2];
 
-        L = hitungLuas(p, l);
-        System.out.println("Luas persegi panjang adalah " + L);
-        vol = hitungVolume(t, p, l);
-        System.out.println("Volume balok adalah " + vol);
-
+            System.out.println("Balok ke-" + (i+1) + ": ");
+            System.out.println("Luas Permukaan: " + hitungLuasPermukaanBalok(p, l, t));
+            System.out.println("Volume Balok: " + hitungVolume(t, p, l));
+       }
         ozo.close();
     }   
 }
