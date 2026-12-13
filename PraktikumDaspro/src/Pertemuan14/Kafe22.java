@@ -31,6 +31,24 @@ public class Kafe22 {
 
     }
 
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember){
+        int diskon = 0;
+
+        if (kodePromo.equals("DISKON50")) {
+            diskon = total * 50 / 100;
+        } else if (kodePromo.equals("DISKON30")) {
+            diskon = total * 30 / 100;
+        } else {
+            System.out.println("Kode promo tidak valid!");
+        }
+
+        if (isMember) {
+            diskon += total * 10 / 100;
+        }
+
+        return diskon;
+    }
+
     public static void main(String[] args) {
         Scanner ozo = new Scanner(System.in);
 
@@ -64,7 +82,17 @@ public class Kafe22 {
             }
         }
 
-        System.out.println("Total seluruh pesanan anda: Rp." + totalBayar);
+        ozo.nextLine();
+        
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = ozo.nextLine();
+
+        int totalDiskon = hitungDiskon(totalBayar, kodePromo, isMember);
+        int totalAkhir = totalBayar - totalDiskon;
+
+        System.out.println("Total harga awal: Rp." + totalBayar);
+        System.out.println("Total diskon: Rp." + totalDiskon);
+        System.out.println("Total akhir anda: Rp." + totalAkhir);
         
         ozo.close();
     }
